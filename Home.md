@@ -76,7 +76,7 @@ The goal of a hardware debouncer is to filter any changes in the switch signal[5
 
 Figure 4.5.1: Circuit diagram of a switch debouncing circuit[5].
 
-## PROJECT OVERVIEW
+## Project Overview
 1. This project starts in Qsys for a soft-core embedded system. Here we set up the Audio and Video Config Core, the Audio Core, Audio Clock for DE-series Boards, and GPIO expansion. We also made sure that all of our connections for our soft-core system were correct.
 2. After generation of Verilog HDL the assignment will move into Quartus where pin assignments will be implemented and the module will be instantiated. Once this is done, the assignment will be compiled.
 3. After this we needed to create a new Nios II SBT project and connect the to the DE2-115 board.
