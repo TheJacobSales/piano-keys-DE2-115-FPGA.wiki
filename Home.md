@@ -33,6 +33,7 @@ Pulse-code Modulation is the method of converting an analog signal to a digital 
 
 Samples taken of an analog signal at the specific sample rate can be set on a graph based on time and the amplitudes of the sampled signal as seen in Figure 4.1.1. A sample rate based on the Nyquist sample frequency will reveal a very similar signal to the original analog signal. The higher the sample rate goes, the more and more similar the signal becomes. Yet in terms of this project, the sampling rate can be set to one of 2 values; 44.1 kHz or 48 kHz. This is because the audio codec used is based on reading data in PCM or MP3 format. This is important to understand because the project needs to be able to generate a signal that represents a sound wave. To do this, the program must generate PCM data that will be used by the audio code to control voltage going to headphones or speakers.  The only way of doing this is by understanding the rate at which the DAC will convert the digital signal to analogue. This way we can recreate any signal at any given frequency.
 
+<img height="300px" src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image5.png?raw=true">
 
 Figure 4.1.1: Image showing a sampled signal over the original analog signal[1]
 
@@ -74,6 +75,8 @@ Switch debouncing is important so that switches do not make any residual noise t
 
 The goal of a hardware debouncer is to filter any changes in the switch signal[5]. An RC circuit diagram of a hardware debouncer can be found in Figure 4.5.1. This uses a capacitor to stop any major changes in the switch signal. When the is not close, it acts as an open circuit. This means that current will flow through the diode since it has nearly no resistance. In this state. The capacitor will gain charge until the voltage level ideally reaches Vcc. At that point the capacitor will act as an open circuit and Vb will remain at a constant voltage. When the switch closes it will act as a short circuit. Without the capacitor, this switch will bounce and cause a change. But with the capacitor, the switch will bounce and the capacitor will take time to charge. This will make sure that changes from the bouncing will not be quick and can be smoothed out because the capacitor takes time to charge. In the project implementation, a Schmitt trigger will not be used due to constraints in resources. In Figure 4.5.1, the schmitt trigger makes sure that the transition between logic high and low is more smooth. For the purpose of this project, the omission of the schmitt trigger will not affect the results significantly.
 
+<img src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image7.png?raw=true" height="200px" >
+
 Figure 4.5.1: Circuit diagram of a switch debouncing circuit[5].
 
 ## Project Overview
@@ -101,6 +104,7 @@ When creating the circuit, we wanted to make sure that the circuit would not be 
 
 When testing the circuit of the debouncing effectiveness, we can see that the circuit works. Yet, sometimes the switches will bounce and set off incorrect data. We can see this happening when we press a button and the button press inverts operation. This means that when the button is pressed, it will no longer play sound. Instead when the button is depressed, it will create the tone associated with the key. This was an interesting result since we set up the circuit correctly.  We can only think of a few possible problems. The first possible problem could be the lack of schmitt triggers. This could be the key component used to make sure that the transition of logic values is clean enough to reduce the probability of bouncing. The next could lay in the cheap switches used. No matter what we would do to the circuit, if the switches are cheap enough to create massive switching then there will definitely be problems with the circuit. More quality switches could be invested towards fixing this problem. 
 
+<img src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image23.jpg?raw=true" height="400px">
 
 Figure 8.1: Figure showing completed user interface with debouncing circuit.
 
@@ -110,13 +114,17 @@ When starting the program, no sound is played from the headphones. Only until on
 
 To test the quality of a note, a musician must use a drone or a tuner to check the correctness of their pitch. A musician will use a drone to compare the quality of their pitch. They can either be flat, sharp, or right on pitch. When a drone is enabled, the true frequency of the tone will ring out of a device and the musician will use their ears to tune their instrument. A tuner on the other hand will tell the musician how sharp or flat the musician is by a display on the device. These are normally indicated by cents sharp or flat. Since it would be difficult to qualitatively describe the quality of the project’s pitch, we decided to use a tuner to quantitatively measure the pitch produced by the project. In Figure 8.2 we are pressing the F key in the second octave. We tested the quality using an online tuner from theonlinemetronome.com. We simply placed the sound source next to a microphone and received the results seen in Figure 8.3.
 
+<img src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image24.jpg?raw=true" height="400px">
 
 Figure 8.2: Image showing the user pressing
+
+<img src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image3.png?raw=true" height="400px">
 
 Figure 8.3: Image showing the results of the tuner when pressing the F key at the second octave.
 
 The results from Figure 8.3 show that the quality of the tone is actually relatively close to being on perfect pitch. These same results remain consistent as we move up the octaves. However, once we reach the 5th octave the pitch becomes increasingly sharp as shown in Figure 8.4. The increase of dissonance in the pitch could be due to data becoming increasingly smaller. This may be due to the fact that we shift the period to the right when increasing the octave.
 
+<img src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image4.png?raw=true" height="400px">
 
 Figure 8.4: Image showing the results of the tuner at the 5th octave when pressing the F key.
 
