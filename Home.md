@@ -85,6 +85,7 @@ Figure 4.5.1: Circuit diagram of a switch debouncing circuit[5].
 3. After this we needed to create a new Nios II SBT project and connect the to the DE2-115 board.
 4. We then began to work on the full software implementation of our synthesizer. We wrote code based on aspects mentioned in various manuals for the audio core. We also developed our own equation to create a saw wave that will be discussed in Section 8: Analysis of Results. 
 5. We then developed our external circuit to connect to the GPIO/extension header for the DE2-115. These were arranged to mimic keys on a  synth keyboard.
+For a full project procedure, then go <a href="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/wiki/Project-Procedure">Project Procedure</a>.
 
 ## Analysis of Results
 ### PCM Data Solution:
