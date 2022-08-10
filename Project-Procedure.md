@@ -46,19 +46,21 @@ We began our project by first creating our project workspace. When we started th
 
 Figure 6.3.1: Figure showing a popup that occurs when opening Nios II SBT.
 
+<img src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image14.png?raw=true" height = "200px">
 
 Figure 6.3.2: Figure showing how to create a new application with a template.
 
+<img src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image15.png?raw=true" height="500px">
 
 Figure 6.3.3: Window showing the needed settings for Nios II Application and BSP from Template.
 
-
+<img src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image17.png?raw=true" height="400px">
 
 Figure 6.3.4: Hardware Setup menu with correct selected settings.
 
 We then needed to connect our board via the USB blaster. We selected Nios II at the top and selected Quartus Prime Programmer. A new window appeared, and we then selected Add File on the side. We then navigated to where our .sof file was located and added it to the project. Then we needed to add our hardware. We selected Hardware Setup near the top  left of the Quartus Prime Programmer window. Once selected we were greeted with another window. In the Hardware Setup window,  we clicked on the dropdown menu and selected USB-Blaster[USB-0] as shown in Figure 6.3.4. Once this was done we selected close. After this we selected Start to begin loading our program to the board. Once the download was completed it should look like Figure 6.3.5.  After completion, we did not close out of the programmer. We left the programmer open in the background before we went back to Nios II SBT.
 
-
+<img src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image18.png?raw=true" height="400px">
 
 Figure 6.3.5: Figure showing the result of the completion of the program download.
 
@@ -80,5 +82,6 @@ Inside the main function, the program remains only to initialize the arrays and 
 User interface circuit implementation
 When we created the user interface circuit, we started by creating a single implementation of the circuit described in Figure 4.5.1. However we did not have access to any schmitt triggers, or capacitor resources were limited, and our number of diodes were limited to 8 LEDs. So when we set up the first 8 circuits, we used the same circuit design but omitted the schmitt trigger. Then for the last 4 circuits we omitted the LEDs and schmitt trigger. A picture of our design can be found in Figure 6.5.1. We set up 12 separate circuits with each one corresponding to a separate note. We spaced the keys to represent the notes on a piano and the notes range chromatically from F to E. 
 
+<img src="https://github.com/TheJacobSales/piano-keys-DE2-115-FPGA/blob/main/images/image19.jpg?raw=true" height="600px">
 
 Figure 6.3.5: Image showing the completed circuit for the user interface.
